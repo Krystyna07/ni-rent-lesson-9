@@ -1,0 +1,28 @@
+[lint]
+select = ["ALL"]
+ignore = [
+    # Konflikt z formatterem Ruffa
+    "COM812",
+    # Wymóg nagłówka copyright w każdym pliku
+    "CPY001",
+    # Aplikacja CLI i skrypt demo celowo korzystają z print()
+    "T201",
+    # Reguły docstringów (w tym wzajemnie sprzeczne D203/D211 i D212/D213)
+    "D",
+    # Zbyt restrykcyjne reguły dotyczące wyjątków, liczb i argumentów bool
+    "EM101",
+    "EM102",
+    "TRY003",
+    "PLR2004",
+    "FBT001",
+    "FBT002",
+    "FBT003",
+    # Standardowy moduł random (używany poza kryptografią)
+    "S311",
+]
+
+[lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101", # assert jest standardem w testach pytest
+    "ANN",  # testy nie wymagają adnotacji typów
+]
